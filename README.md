@@ -6,5 +6,5 @@
 ## Ejecución rápida
 1. Clonar el repositorio y entrar a la carpeta:
    ```bash
-   git clone <URL_DE_TU_REPO>
+   git clone https://github.com/Crussader04/Ape_Docker_Multicapa.git
    cd ape-docker-multicapa
