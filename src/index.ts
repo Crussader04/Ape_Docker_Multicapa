@@ -9,11 +9,12 @@ const APP_NAME = process.env.APP_NAME || "APE-Multicapa";
 const APP_ENV = process.env.NODE_ENV || "development";
 
 const pool = new Pool({
-  host: process.env.DB_HOST || "db",
-  port: Number(process.env.DB_PORT) || 5432,
-  user: process.env.DB_USER || "postgres",
-  password: process.env.DB_PASSWORD || "postgres",
-  database: process.env.DB_NAME || "apedb",
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 5432),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: false } : false,
 });
 
 async function initDb(): Promise<void> {

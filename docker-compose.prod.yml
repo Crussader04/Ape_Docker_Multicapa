@@ -1,0 +1,17 @@
+services:
+  app:
+    image: ${DOCKER_IMAGE}
+    container_name: ape_app_prod
+    ports:
+      - "${APP_PORT:-80}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - APP_NAME=${APP_NAME:-APE10-Cloud}
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME:-apedb}
+      - DB_SSL=true
+    restart: unless-stopped
